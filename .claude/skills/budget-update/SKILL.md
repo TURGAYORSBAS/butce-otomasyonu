@@ -50,7 +50,7 @@ Kullanıcının verdiği bir değer listede birebir yoksa en yakın seçeneği k
 
 ### 2. Tekil Satır Düzenleme (varsayılan ve tek yöntem)
 Kullanıcı kararı (2026-12-11): **Toplu Eşleştirme sekmesine girme.** Doğrudan Tekil Satır Düzenleme'den çalış. Yalnızca **2026** yılı; **2027'yi asla seçme**.
-Kullanıcı kaydetme onayını önceden verdi (2026-12-11). Kontrolden geçen satırları **"OK" beklemeden** kaydet.
+Kullanıcı kararı (2026-12-12): **Her satırda `Kaydet`e basmadan önce kullanıcıya sor ve onay bekle.** Önceden verilmiş genel onay yok; bir satırın onayı sonraki satırlar için geçmez.
 
 **2a. Bütçe seçimi:** `find "Tekil Satır Düzenleme tab"` → tıkla. Sonra Yıl → Bütçe Türü → Versiyon → Bölüm → Ülke (yöntemler aşağıdaki tabloda). Ardından `get_page_text` ile beşini birden doğrula.
 - Yıl **2026** değilse (ör. 2027 seçildiyse) satırlara dokunma; Yıl'ı düzelt ve yeniden doğrula.
@@ -65,8 +65,12 @@ Kullanıcı kaydetme onayını önceden verdi (2026-12-11). Kontrolden geçen sa
 4. **Yeni Alt Kategori:** kategoriden sonra kutuya tıkla → ekran görüntüsü al → görünen `2.1 ERP & Çekirdek Sistemler ve Projeleri` seçeneğine tıkla. Değer zaten aynı olsa bile yeniden seç.
 5. **Yeni Tedarikçi:** `Retmind Llc` değilse kutuya tıkla → `Retmind` yaz → görünen seçeneğe tıkla (liste kutunun üstünde açılır).
 6. **Kaydet'ten önce ekran görüntüsü al ve kontrol et:** Kategori = 2. Kurumsal, Alt Kategori = 2.1 ERP, Tedarikçi = Retmind Llc; Bölüm, Bütçe Kalemi, Nitelik/Durum, İş Birimi, Etiketler "Mevcut" değerlerle aynı. Tutmazsa İptal et, dur ve sor.
-7. `Kaydet`e bas.
-8. Kaydetmeden sonra liste yeniden sıralanabilir. Sıra numarasına güvenme. Tabloyu `get_page_text` ile yeniden oku ve henüz işlenmemiş satırı Bütçe Kalemi + İş Birimi + Tutar ile (gerekirse penceredeki Mevcut Açıklama ile) bul. Aynı değerlere sahip birden çok satır varsa Açıklama'dan ayırt et ve işlenenleri not tut. Her satırdan sonra kısa ilerleme yaz (ör. "3/9 tamam").
+7. **Kullanıcıya sor ve bekle:** Satırı (Bütçe Kalemi + İş Birimi + Tutar) ve kaydedilecek değerleri (Kategori / Alt Kategori / Tedarikçi, önce → sonra) kısaca göster, ayrı bir paragrafta "Bu satırı kaydedeyim mi?" diye sor. Pencereyi açık bırak.
+   - "Evet / tamam / kaydet" → `Kaydet`e bas.
+   - "Hayır" ya da başka bir yanıt → `İptal`e bas, satırı log'da "kullanıcı kaydetmedi" olarak işaretle ve sonraki satıra geç (kullanıcı durmamı istediyse dur).
+   - Onay beklerken pencere kapanmışsa ya da değerler değişmişse kaydetme: pencereyi yeniden aç, 3–6. adımları tekrarla, yeniden sor.
+8. `Kaydet`e bas (yalnızca 7. adımdaki onaydan sonra).
+9. Kaydetmeden sonra liste yeniden sıralanabilir. Sıra numarasına güvenme. Tabloyu `get_page_text` ile yeniden oku ve henüz işlenmemiş satırı Bütçe Kalemi + İş Birimi + Tutar ile (gerekirse penceredeki Mevcut Açıklama ile) bul. Aynı değerlere sahip birden çok satır varsa Açıklama'dan ayırt et ve işlenenleri not tut. Her satırdan sonra kısa ilerleme yaz (ör. "3/9 tamam").
 
 > Toplu Eşleştirme yalnızca kullanıcı açıkça isterse kullanılır. O sekmeyle ilgili kısıtlar (Ülke boş kalırsa tüm ülkeler etkilenir, Eski Tedarikçi'de "boş" seçeneği yok, Önizle sonrası kullanıcının "OK"u beklenir) `docs/budget-app-notes.md` dosyasında.
 
